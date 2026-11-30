@@ -1,0 +1,11 @@
+{
+  "exhibits": [
+    {"exhibit": "A", "revision": "r1", "text": "旧搪瓷水壶，壶口保留原来的蓝边。"},
+    {"exhibit": "B", "revision": "r1", "text": "木工刨，握柄已被长年的使用磨亮。"}
+  ],
+  "slots": {
+    "left": {"exhibit": "A", "revision": "r1"},
+    "right": {"exhibit": "B", "revision": "r1"}
+  },
+  "annotations": {"arrow": "上沿箭头", "screen": "本屏从左侧看"}
+}
