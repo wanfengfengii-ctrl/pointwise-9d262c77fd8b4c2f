@@ -10,9 +10,10 @@ from app.archive.retrieval import read_closeout
 from app.catalog import revisions
 from app.catalog.exhibits import register_exhibit
 from app.core import BusinessError, identifier, json_text, open_database
-from app.display import history, receipts as presentation_receipts, reporting, viewport
+from app.display import history, receipts as presentation_receipts, reporting, trials, viewport
 from app.display.presentations import present_screen
 from app.display.reporting import deliver_shown_report
+from app.display.trials import sign_trial
 from app.layout import mark_reports, operations, placements, swaps
 from app.layout.operations import handle_layout_operation
 from app.layout.views import read_current_view
@@ -24,7 +25,7 @@ from app.marks.receipts import read_mark_receipt
 
 _SCHEMA_MODULES = (
     revisions, placements, swaps, operations, history, viewport, presentation_receipts,
-    reporting, acceptance, mark_receipts, mark_reports, boundaries, snapshots,
+    reporting, acceptance, mark_receipts, mark_reports, boundaries, snapshots, trials,
 )
 _MAX_REQUEST_BYTES = 1_048_576
 _GET_ROUTES = {
@@ -32,7 +33,7 @@ _GET_ROUTES = {
     'marks': read_mark_receipt,
     'closeouts': read_closeout,
 }
-_POST_ROUTES = {'/exhibits', '/layouts', '/presentations', '/marks', '/closeouts'}
+_POST_ROUTES = {'/exhibits', '/layouts', '/presentations', '/marks', '/closeouts', '/balance-trials'}
 
 
 def initialize_database(path):
@@ -61,6 +62,8 @@ def build_request_handler(path, *, allow_delivery=None, acknowledge_mark=None, d
             if deliverable('mark', receipt['mark_id']):
                 deliver_mark(db, receipt['mark_id'], acknowledge_mark)
             return 200, receipt
+        if route == '/balance-trials':
+            return 200, sign_trial(db, body)
         return handle_closeout(db, body)
 
     class RequestHandler(BaseHTTPRequestHandler):

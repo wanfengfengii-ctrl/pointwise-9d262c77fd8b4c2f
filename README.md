@@ -26,7 +26,8 @@ python3 -B -m app serve --db ./exhibition.sqlite3 --port 8080
 | --- | --- |
 | `POST /exhibits` | `exhibit`、`revision`、`text`。返回原修订。相同修订键可同参重试。 |
 | `POST /layouts` | `show`、`op_id`、`action`。`arrange` 或 `preview` 另含 `slots`，其中 `left`、`right` 各含 `exhibit`、`revision`。`swap` 交换两屏。`undo` 另含 `swap_id`，使用换位结果提供的号码。正式操作返回 `layout_id` 和 `slots`，试显返回 `screens`。 |
-| `POST /presentations` | `show`、`request_id`、`screen`、`layout_id`，其中 `screen` 为 `left` 或 `right`。使用正式操作返回的 `layout_id`。返回 `request_id` 和 `shown`，后者含 `shown_id`、出处、固定正文、实际出画时的点标以及该屏前一幅实显号。 |
+| `POST /presentations` | `show`、`request_id`、`screen`、`layout_id`，其中 `screen` 为 `left` 或 `right`。使用正式操作返回的 `layout_id`。可另传亮度 `level`（1、2 或 3）；持试调单时须同时传 `level` 和 `trial_id`。返回 `request_id` 和 `shown`，后者含 `shown_id`、出处、固定正文、实际出画时的点标以及该屏前一幅实显号，带 `level` 或持单时另含对应字段。 |
+| `POST /balance-trials` | `show`、`trial_id`、`candidates`（`left`、`right` 各为档位数组）。两屏均已有实显且能签出符合档差保证的非空组合时返回 `show`、`trial_id`、`policy` 和 `tickets`。详见 `BALANCE_TRIALS.md`。 |
 | `POST /marks` | `show`、`mark_id`、`shown_id`、`kind`、`content`。`kind` 为 `exhibit` 或 `screen`。返回固定首执，含 `shown`、`target` 和 `content`。 |
 | `GET /views/{show}` | 返回正式 `layout_id` 及按左、右排列的 `screens`，每屏含展品、修订、正文和点标。 |
 | `GET /marks/{id}` | 返回首次点标成功时的原首执。 |

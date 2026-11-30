@@ -26,9 +26,16 @@ class ShownView:
     text: str
     marks: list[dict]
     previous_shown_id: str | None
+    level: int | None = None
+    trial_id: str | None = None
 
     def payload(self):
-        return asdict(self)
+        data = asdict(self)
+        if data['level'] is None:
+            del data['level']
+        if data['trial_id'] is None:
+            del data['trial_id']
+        return data
 
 
 class ShownViewStore:
